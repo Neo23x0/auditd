@@ -36,6 +36,9 @@
 # Ignore errors
 ## Keep optional distro-specific paths from aborting the whole load.
 ## For strict validation, test a copy of this file with this line removed.
+## Syscalls that arm64 or riscv64 do not have (open, creat, chmod, chown, unlink, rename, ...,
+## and renameat on riscv64) are on separate b64 lines, so that only those lines fail there
+## and not the whole rule.
 -i
 
 # Self Auditing ---------------------------------------------------------------
@@ -118,7 +121,8 @@
 -a always,exit -F arch=b64 -S kexec_load -S kexec_file_load -k KEXEC
 
 ## Special files
--a always,exit -F arch=b64 -S mknod -S mknodat -k specialfiles
+-a always,exit -F arch=b64 -S mknodat -k specialfiles
+-a always,exit -F arch=b64 -S mknod -k specialfiles
 -a always,exit -F arch=b32 -S mknod -S mknodat -k specialfiles
 
 ## Mount operations (only attributable)
@@ -282,28 +286,38 @@
 -w /etc/zsh/ -p wa -k shell_profiles
 
 ## Critical elements access failures
--a always,exit -F arch=b64 -S open -S openat -S openat2 -S open_by_handle_at -F dir=/etc -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
+-a always,exit -F arch=b64 -S openat -S openat2 -S open_by_handle_at -F dir=/etc -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/etc -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
 -a always,exit -F arch=b32 -S open -S openat -S openat2 -S open_by_handle_at -F dir=/etc -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
--a always,exit -F arch=b64 -S open -S openat -S openat2 -S open_by_handle_at -F dir=/bin -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
+-a always,exit -F arch=b64 -S openat -S openat2 -S open_by_handle_at -F dir=/bin -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/bin -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
 -a always,exit -F arch=b32 -S open -S openat -S openat2 -S open_by_handle_at -F dir=/bin -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
--a always,exit -F arch=b64 -S open -S openat -S openat2 -S open_by_handle_at -F dir=/sbin -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
+-a always,exit -F arch=b64 -S openat -S openat2 -S open_by_handle_at -F dir=/sbin -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/sbin -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
 -a always,exit -F arch=b32 -S open -S openat -S openat2 -S open_by_handle_at -F dir=/sbin -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
--a always,exit -F arch=b64 -S open -S openat -S openat2 -S open_by_handle_at -F dir=/usr/bin -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
+-a always,exit -F arch=b64 -S openat -S openat2 -S open_by_handle_at -F dir=/usr/bin -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/usr/bin -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
 -a always,exit -F arch=b32 -S open -S openat -S openat2 -S open_by_handle_at -F dir=/usr/bin -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
--a always,exit -F arch=b64 -S open -S openat -S openat2 -S open_by_handle_at -F dir=/usr/sbin -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
+-a always,exit -F arch=b64 -S openat -S openat2 -S open_by_handle_at -F dir=/usr/sbin -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/usr/sbin -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
 -a always,exit -F arch=b32 -S open -S openat -S openat2 -S open_by_handle_at -F dir=/usr/sbin -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
--a always,exit -F arch=b64 -S open -S openat -S openat2 -S open_by_handle_at -F dir=/var -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
+-a always,exit -F arch=b64 -S openat -S openat2 -S open_by_handle_at -F dir=/var -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/var -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
 -a always,exit -F arch=b32 -S open -S openat -S openat2 -S open_by_handle_at -F dir=/var -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
--a always,exit -F arch=b64 -S open -S openat -S openat2 -S open_by_handle_at -F dir=/home -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
+-a always,exit -F arch=b64 -S openat -S openat2 -S open_by_handle_at -F dir=/home -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/home -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
 -a always,exit -F arch=b32 -S open -S openat -S openat2 -S open_by_handle_at -F dir=/home -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
--a always,exit -F arch=b64 -S open -S openat -S openat2 -S open_by_handle_at -F dir=/srv -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
+-a always,exit -F arch=b64 -S openat -S openat2 -S open_by_handle_at -F dir=/srv -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
+-a always,exit -F arch=b64 -S open -F dir=/srv -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
 -a always,exit -F arch=b32 -S open -S openat -S openat2 -S open_by_handle_at -F dir=/srv -F success=0 -F auid>=1000 -F auid!=unset -k unauthedfileaccess
 
 ### Permission-denied opens from system accounts/daemons (no login session).
 ### Narrower than success=0 above to avoid the file-not-found noise that
 ### dominates daemon activity — EACCES/EPERM are the high-signal cases.
--a always,exit -F arch=b64 -S open -S openat -S openat2 -S open_by_handle_at -F exit=-EACCES -F auid=unset -k unauthedfileaccess_system
--a always,exit -F arch=b64 -S open -S openat -S openat2 -S open_by_handle_at -F exit=-EPERM -F auid=unset -k unauthedfileaccess_system
+-a always,exit -F arch=b64 -S openat -S openat2 -S open_by_handle_at -F exit=-EACCES -F auid=unset -k unauthedfileaccess_system
+-a always,exit -F arch=b64 -S open -F exit=-EACCES -F auid=unset -k unauthedfileaccess_system
+-a always,exit -F arch=b64 -S openat -S openat2 -S open_by_handle_at -F exit=-EPERM -F auid=unset -k unauthedfileaccess_system
+-a always,exit -F arch=b64 -S open -F exit=-EPERM -F auid=unset -k unauthedfileaccess_system
 -a always,exit -F arch=b32 -S open -S openat -S openat2 -S open_by_handle_at -F exit=-EACCES -F auid=unset -k unauthedfileaccess_system
 -a always,exit -F arch=b32 -S open -S openat -S openat2 -S open_by_handle_at -F exit=-EPERM -F auid=unset -k unauthedfileaccess_system
 
@@ -318,9 +332,11 @@
 ## accordingly before deployment. `auid!=unset` excludes daemon/system sessions.
 ## 452 = fchmodat2, 463 = setxattrat, 466 = removexattrat (same number on every arch auditd supports).
 ## Numbers instead of names, as auditctl before 4.0 (fchmodat2) and 4.0.4 (the others) does not know the names.
--a always,exit -F arch=b64 -S chmod -S fchmod -S fchmodat -S 452 -F auid>=1000 -F auid!=unset -k perm_mod
+-a always,exit -F arch=b64 -S fchmod -S fchmodat -S 452 -F auid>=1000 -F auid!=unset -k perm_mod
+-a always,exit -F arch=b64 -S chmod -F auid>=1000 -F auid!=unset -k perm_mod
 -a always,exit -F arch=b32 -S chmod -S fchmod -S fchmodat -S 452 -F auid>=1000 -F auid!=unset -k perm_mod
--a always,exit -F arch=b64 -S chown -S fchown -S fchownat -S lchown -F auid>=1000 -F auid!=unset -k perm_mod
+-a always,exit -F arch=b64 -S fchown -S fchownat -F auid>=1000 -F auid!=unset -k perm_mod
+-a always,exit -F arch=b64 -S chown -S lchown -F auid>=1000 -F auid!=unset -k perm_mod
 -a always,exit -F arch=b32 -S chown -S fchown -S fchownat -S lchown -F auid>=1000 -F auid!=unset -k perm_mod
 -a always,exit -F arch=b64 -S setxattr -S lsetxattr -S fsetxattr -S 463 -S removexattr -S lremovexattr -S fremovexattr -S 466 -F auid>=1000 -F auid!=unset -k perm_mod
 -a always,exit -F arch=b32 -S setxattr -S lsetxattr -S fsetxattr -S 463 -S removexattr -S lremovexattr -S fremovexattr -S 466 -F auid>=1000 -F auid!=unset -k perm_mod
@@ -340,7 +356,8 @@
 -a always,exit -F arch=b32 -S memfd_create -F key=anon_file_create
 
 ## Timestomping (T1070.006)
--a always,exit -F arch=b64 -S utimensat -S utimes -S futimesat -S utime -F auid>=1000 -F auid!=unset -k T1070_006_timestomp
+-a always,exit -F arch=b64 -S utimensat -F auid>=1000 -F auid!=unset -k T1070_006_timestomp
+-a always,exit -F arch=b64 -S utimes -S futimesat -S utime -F auid>=1000 -F auid!=unset -k T1070_006_timestomp
 ## 412 = utimensat_time64, used by 32-bit glibc for timestamps past 2038.
 -a always,exit -F arch=b32 -S utimensat -S 412 -S utimes -S futimesat -S utime -F auid>=1000 -F auid!=unset -k T1070_006_timestomp
 
@@ -458,25 +475,35 @@
 -a always,exit -F arch=b64 -S execve -S execveat -k process_creation
 
 ## File Deletion Events by User
--a always,exit -F arch=b64 -S rmdir -S unlink -S unlinkat -S rename -S renameat -S renameat2 -F auid>=1000 -F auid!=unset -k delete
+-a always,exit -F arch=b64 -S unlinkat -S renameat2 -F auid>=1000 -F auid!=unset -k delete
+-a always,exit -F arch=b64 -S renameat -F auid>=1000 -F auid!=unset -k delete
+-a always,exit -F arch=b64 -S rmdir -S unlink -S rename -F auid>=1000 -F auid!=unset -k delete
 -a always,exit -F arch=b32 -S rmdir -S unlink -S unlinkat -S rename -S renameat -S renameat2 -F auid>=1000 -F auid!=unset -k delete
 
 ## File Access
 ### Unauthorized Access (unsuccessful)
--a always,exit -F arch=b64 -S creat -S open -S openat -S openat2 -S open_by_handle_at -S truncate -S ftruncate -F exit=-EACCES -F auid>=1000 -F auid!=unset -k file_access
--a always,exit -F arch=b64 -S creat -S open -S openat -S openat2 -S open_by_handle_at -S truncate -S ftruncate -F exit=-EPERM -F auid>=1000 -F auid!=unset -k file_access
+-a always,exit -F arch=b64 -S openat -S openat2 -S open_by_handle_at -S truncate -S ftruncate -F exit=-EACCES -F auid>=1000 -F auid!=unset -k file_access
+-a always,exit -F arch=b64 -S creat -S open -F exit=-EACCES -F auid>=1000 -F auid!=unset -k file_access
+-a always,exit -F arch=b64 -S openat -S openat2 -S open_by_handle_at -S truncate -S ftruncate -F exit=-EPERM -F auid>=1000 -F auid!=unset -k file_access
+-a always,exit -F arch=b64 -S creat -S open -F exit=-EPERM -F auid>=1000 -F auid!=unset -k file_access
 -a always,exit -F arch=b32 -S creat -S open -S openat -S openat2 -S open_by_handle_at -S truncate -S ftruncate -F exit=-EACCES -F auid>=1000 -F auid!=unset -k file_access
 -a always,exit -F arch=b32 -S creat -S open -S openat -S openat2 -S open_by_handle_at -S truncate -S ftruncate -F exit=-EPERM -F auid>=1000 -F auid!=unset -k file_access
 
 ### Unsuccessful Creation
--a always,exit -F arch=b64 -S mkdir -S mkdirat -S creat -S link -S linkat -S symlink -S symlinkat -S mknod -S mknodat -F exit=-EACCES -k file_creation
--a always,exit -F arch=b64 -S mkdir -S mkdirat -S creat -S link -S linkat -S symlink -S symlinkat -S mknod -S mknodat -F exit=-EPERM -k file_creation
+-a always,exit -F arch=b64 -S mkdirat -S linkat -S symlinkat -S mknodat -F exit=-EACCES -k file_creation
+-a always,exit -F arch=b64 -S mkdir -S creat -S link -S symlink -S mknod -F exit=-EACCES -k file_creation
+-a always,exit -F arch=b64 -S mkdirat -S linkat -S symlinkat -S mknodat -F exit=-EPERM -k file_creation
+-a always,exit -F arch=b64 -S mkdir -S creat -S link -S symlink -S mknod -F exit=-EPERM -k file_creation
 -a always,exit -F arch=b32 -S mkdir -S mkdirat -S creat -S link -S linkat -S symlink -S symlinkat -S mknod -S mknodat -F exit=-EACCES -k file_creation
 -a always,exit -F arch=b32 -S mkdir -S mkdirat -S creat -S link -S linkat -S symlink -S symlinkat -S mknod -S mknodat -F exit=-EPERM -k file_creation
 
 ### Unsuccessful Modification
--a always,exit -F arch=b64 -S rename -S renameat -S renameat2 -S truncate -S chmod -S fchmodat -S 452 -S setxattr -S lsetxattr -S 463 -S removexattr -S lremovexattr -S 466 -F exit=-EACCES -k file_modification
--a always,exit -F arch=b64 -S rename -S renameat -S renameat2 -S truncate -S chmod -S fchmodat -S 452 -S setxattr -S lsetxattr -S 463 -S removexattr -S lremovexattr -S 466 -F exit=-EPERM -k file_modification
+-a always,exit -F arch=b64 -S renameat2 -S truncate -S fchmodat -S 452 -S setxattr -S lsetxattr -S 463 -S removexattr -S lremovexattr -S 466 -F exit=-EACCES -k file_modification
+-a always,exit -F arch=b64 -S renameat -F exit=-EACCES -k file_modification
+-a always,exit -F arch=b64 -S rename -S chmod -F exit=-EACCES -k file_modification
+-a always,exit -F arch=b64 -S renameat2 -S truncate -S fchmodat -S 452 -S setxattr -S lsetxattr -S 463 -S removexattr -S lremovexattr -S 466 -F exit=-EPERM -k file_modification
+-a always,exit -F arch=b64 -S renameat -F exit=-EPERM -k file_modification
+-a always,exit -F arch=b64 -S rename -S chmod -F exit=-EPERM -k file_modification
 -a always,exit -F arch=b32 -S rename -S renameat -S renameat2 -S truncate -S chmod -S fchmodat -S 452 -S setxattr -S lsetxattr -S 463 -S removexattr -S lremovexattr -S 466 -F exit=-EACCES -k file_modification
 -a always,exit -F arch=b32 -S rename -S renameat -S renameat2 -S truncate -S chmod -S fchmodat -S 452 -S setxattr -S lsetxattr -S 463 -S removexattr -S lremovexattr -S 466 -F exit=-EPERM -k file_modification
 
