@@ -136,7 +136,8 @@
 ## uid!= filter is applied here. Add a distro-specific never,exit overlay
 ## above if your time daemon generates excessive noise.
 -a always,exit -F arch=b64 -S adjtimex -S clock_adjtime -S settimeofday -S clock_settime -k time
--a always,exit -F arch=b32 -S adjtimex -S clock_adjtime -S settimeofday -S clock_settime -k time
+## 32-bit glibc uses the time64 syscalls: 404 = clock_settime64, 405 = clock_adjtime64.
+-a always,exit -F arch=b32 -S adjtimex -S clock_adjtime -S 405 -S settimeofday -S clock_settime -S 404 -k time
 ### Local time zone
 -w /etc/localtime -p wa -k localtime
 
@@ -340,7 +341,8 @@
 
 ## Timestomping (T1070.006)
 -a always,exit -F arch=b64 -S utimensat -S utimes -S futimesat -S utime -F auid>=1000 -F auid!=unset -k T1070_006_timestomp
--a always,exit -F arch=b32 -S utimensat -S utimes -S futimesat -S utime -F auid>=1000 -F auid!=unset -k T1070_006_timestomp
+## 412 = utimensat_time64, used by 32-bit glibc for timestamps past 2038.
+-a always,exit -F arch=b32 -S utimensat -S 412 -S utimes -S futimesat -S utime -F auid>=1000 -F auid!=unset -k T1070_006_timestomp
 
 ## eBPF program loading
 -a always,exit -F arch=b64 -S bpf -k bpf
